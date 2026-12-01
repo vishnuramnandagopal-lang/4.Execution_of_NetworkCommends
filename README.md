@@ -25,6 +25,8 @@ This commands includes
 <BR>
 • Other IP Commands e.g. show ip route etc.
 <BR>
+
+
 ## Program
 
 ## server
@@ -70,5 +72,7 @@ c.close()
 
 ## Output
 <img width="1245" height="292" alt="image" src="https://github.com/user-attachments/assets/c6b9352d-f6ad-437c-9161-02fcc8ec757c" />
+
+
 ## Result
 Thus Execution of Network commands Performed 

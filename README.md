@@ -25,8 +25,50 @@ This commands includes
 <BR>
 • Other IP Commands e.g. show ip route etc.
 <BR>
+## Program
+
+## server
+```import socket
+from pythonping import ping
+
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(1)
+c, _ = s.accept()
+
+while True:
+    h = c.recv(1024).decode()
+    if h == 'exit': 
+        print("Client disconnected.")
+        break
+    try: c.send(str(ping(h, count=4)).encode())
+    except: c.send(b"Ping error")
+
+c.close()
+
+```
+## client
+```
+import socket
+from pythonping import ping
+
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(1)
+c, _ = s.accept()
+
+while True:
+    h = c.recv(1024).decode()
+    if h == 'exit': 
+        print("Client disconnected.")
+        break
+    try: c.send(str(ping(h, count=4)).encode())
+    except: c.send(b"Ping error")
+
+c.close()
+```
 
 ## Output
-
+<img width="1245" height="292" alt="image" src="https://github.com/user-attachments/assets/c6b9352d-f6ad-437c-9161-02fcc8ec757c" />
 ## Result
 Thus Execution of Network commands Performed 
